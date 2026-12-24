@@ -2,6 +2,7 @@ using Yarp.Extensions.Firewall.Configuration;
 using Yarp.Extensions.Firewall.GeoIP;
 
 namespace Yarp.Extensions.Firewall.Evaluators.Builder;
+
 internal sealed class GeoIPConditionFactory(IGeoIPDatabaseProviderFactory geoIpDbFactory) : IConditionFactory
 {
     private readonly IGeoIPDatabaseProviderFactory _geoIpDbFactory = geoIpDbFactory;
@@ -32,12 +33,7 @@ internal sealed class GeoIPConditionFactory(IGeoIPDatabaseProviderFactory geoIpD
     {
         if (condition is GeoIPMatchCondition geoIPMatchCondition)
         {
-            _ = geoIPMatchCondition.MatchVariable switch
-            {
-                IPMatchVariable.RemoteAddress => context.AddGeoIpRemoteAddressEvaluator(geoIPMatchCondition, _geoIpDbFactory),
-                IPMatchVariable.SocketAddress => context.AddGeoIpSocketAddressEvaluator(geoIPMatchCondition, _geoIpDbFactory),
-                _ => throw new ArgumentException($"Unexpected match variable for {nameof(GeoIPMatchCondition)}: {geoIPMatchCondition.MatchVariable}")
-            };
+            context.AddGeoIpAddressEvaluator(geoIPMatchCondition, _geoIpDbFactory);
 
             return true;
         }

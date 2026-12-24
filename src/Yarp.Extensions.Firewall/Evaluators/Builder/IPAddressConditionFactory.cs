@@ -1,3 +1,6 @@
+using System.Collections.Frozen;
+using System.Net;
+
 using Yarp.Extensions.Firewall.Configuration;
 
 namespace Yarp.Extensions.Firewall.Evaluators.Builder;
@@ -8,13 +11,21 @@ internal sealed class IPAddressConditionFactory : IConditionFactory
     {
         if (condition is IPAddressMatchCondition ipAddressCondition)
         {
-            if (ipAddressCondition.IPAddressOrRanges.Contains('/', StringComparison.OrdinalIgnoreCase))
+            if (ipAddressCondition.MatchIPAddressValues.Count == 0)
             {
-                IPAddressHelpers.TryParseCidrRanges(context, ipAddressCondition.IPAddressOrRanges);
+                context.Errors.Add(new ArgumentException("Missing values for IPAddressMatchCondition"));
             }
-            else
+
+            foreach (var item in ipAddressCondition.MatchIPAddressValues)
             {
-                IPAddressHelpers.TryParseIpAddresses(context, ipAddressCondition.IPAddressOrRanges);
+                if (item.Contains('/', StringComparison.OrdinalIgnoreCase))
+                {
+                    IPAddressHelpers.TryParseCidrRange(context, item);
+                }
+                else
+                {
+                    IPAddressHelpers.TryParseIpAddress(context, item);
+                }
             }
 
             return true;
@@ -27,28 +38,22 @@ internal sealed class IPAddressConditionFactory : IConditionFactory
     {
         if (condition is IPAddressMatchCondition ipAddressCondition)
         {
-            if (ipAddressCondition.IPAddressOrRanges.Contains('/', StringComparison.OrdinalIgnoreCase))
-            {
-                var ipAddressRanges = IPAddressHelpers.ParseCidrRanges(ipAddressCondition.IPAddressOrRanges);
+            var ipAddresses = new List<IPAddress>();
+            var ipRanges = new List<IPNetwork>();
 
-                _ = ipAddressCondition.MatchVariable switch
-                {
-                    IPMatchVariable.RemoteAddress => context.AddRemoteIpAddressRangeEvaluator(ipAddressCondition, ipAddressRanges),
-                    IPMatchVariable.SocketAddress => context.AddSocketIpAddressRangeEvaluator(ipAddressCondition, ipAddressRanges),
-                    _ => throw new ArgumentException($"Unexpected match variable for {nameof(IPAddressMatchCondition)}: {ipAddressCondition.MatchVariable}")
-                };
-            }
-            else
+            foreach (var item in ipAddressCondition.MatchIPAddressValues)
             {
-                var ipAddresses = IPAddressHelpers.ParseIpAddresses(ipAddressCondition.IPAddressOrRanges);
-
-                _ = ipAddressCondition.MatchVariable switch
+                if (IPAddress.TryParse(item, out var ipAddress))
                 {
-                    IPMatchVariable.RemoteAddress => context.AddRemoteIpAddressEvaluator(ipAddressCondition, ipAddresses),
-                    IPMatchVariable.SocketAddress => context.AddSocketIpAddressEvaluator(ipAddressCondition, ipAddresses),
-                    _ => throw new ArgumentException($"Unexpected match variable for {nameof(IPAddressMatchCondition)}: {ipAddressCondition.MatchVariable}")
-                };
+                    ipAddresses.Add(ipAddress);
+                }
+                else if (IPNetwork.TryParse(item, out var ipRange))
+                {
+                    ipRanges.Add(ipRange);
+                }
             }
+
+            context.AddIpAddressEvaluator(ipAddressCondition, ipAddresses.ToFrozenSet(), ipRanges.ToFrozenSet());
 
             return true;
         }

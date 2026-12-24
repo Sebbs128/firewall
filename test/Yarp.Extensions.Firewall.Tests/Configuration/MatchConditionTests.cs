@@ -155,13 +155,11 @@ public class MatchConditionTests
     {
         var a = new IPAddressMatchCondition
         {
-            IPAddressOrRanges = "2001::abcd",
-            MatchVariable = IPMatchVariable.SocketAddress
+            MatchIPAddressValues = ["2001::abcd"]
         };
         var b = new IPAddressMatchCondition
         {
-            IPAddressOrRanges = "2001::ABCD",
-            MatchVariable = IPMatchVariable.SocketAddress
+            MatchIPAddressValues = ["2001::ABCD"],
         };
         var c = b with { };
 
@@ -176,13 +174,11 @@ public class MatchConditionTests
     {
         var a = new IPAddressMatchCondition
         {
-            IPAddressOrRanges = "2001::abcd",
+            MatchIPAddressValues = ["2001::abcd"],
         };
-        var b = a with { IPAddressOrRanges = "2001::" };
-        var c = a with { MatchVariable = IPMatchVariable.RemoteAddress };
+        var b = a with { MatchIPAddressValues = ["2001::"] };
 
         Assert.False(a.Equals(b));
-        Assert.False(a.Equals(c));
     }
 
     [Fact]
@@ -196,8 +192,7 @@ public class MatchConditionTests
     {
         var a = new IPAddressMatchCondition
         {
-            IPAddressOrRanges = "2001::abcd",
-            MatchVariable = IPMatchVariable.SocketAddress
+            MatchIPAddressValues = ["2001::abcd"],
         };
 
         var json = JsonSerializer.Serialize(a);
@@ -214,7 +209,6 @@ public class MatchConditionTests
     {
         var a = new GeoIPMatchCondition
         {
-            MatchVariable = IPMatchVariable.SocketAddress,
             MatchCountryValues =
             [
                 "United Kingdom"
@@ -222,7 +216,6 @@ public class MatchConditionTests
         };
         var b = new GeoIPMatchCondition
         {
-            MatchVariable = IPMatchVariable.SocketAddress,
             MatchCountryValues =
             [
                 "United Kingdom"
@@ -241,17 +234,14 @@ public class MatchConditionTests
     {
         var a = new GeoIPMatchCondition
         {
-            MatchVariable = IPMatchVariable.SocketAddress,
             MatchCountryValues =
             [
                 "United Kingdom"
             ]
         };
-        var b = a with { MatchVariable = IPMatchVariable.RemoteAddress };
-        var c = b with { MatchCountryValues = ["United States"] };
+        var b = a with { MatchCountryValues = ["United States"] };
 
         Assert.False(a.Equals(b));
-        Assert.False(a.Equals(c));
     }
 
     [Fact]
@@ -265,7 +255,6 @@ public class MatchConditionTests
     {
         var a = new GeoIPMatchCondition
         {
-            MatchVariable = IPMatchVariable.SocketAddress,
             MatchCountryValues =
             [
                 "United Kingdom"
@@ -273,7 +262,7 @@ public class MatchConditionTests
         };
 
         var json = JsonSerializer.Serialize(a);
-        var b= JsonSerializer.Deserialize<GeoIPMatchCondition>(json);
+        var b = JsonSerializer.Deserialize<GeoIPMatchCondition>(json);
 
         Assert.Equal(a, b);
 

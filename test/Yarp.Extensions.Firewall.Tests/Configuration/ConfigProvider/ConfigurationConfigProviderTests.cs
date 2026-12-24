@@ -12,6 +12,7 @@ using Yarp.Extensions.Firewall.Configuration;
 using Yarp.Extensions.Firewall.Configuration.ConfigProvider;
 
 namespace Yarp.Extensions.Firewall.Tests.Configuration.ConfigProvider;
+
 public class ConfigurationConfigProviderTests
 {
     #region JSON test configuration
@@ -69,8 +70,7 @@ public class ConfigurationConfigProviderTests
                         [
                             new IPAddressMatchCondition
                             {
-                                IPAddressOrRanges = "2001::abcd",
-                                MatchVariable = IPMatchVariable.SocketAddress
+                                MatchIPAddressValues = ["2001::abcd"],
                             }
                         ]
                     }
@@ -93,8 +93,7 @@ public class ConfigurationConfigProviderTests
                         [
                             new IPAddressMatchCondition
                             {
-                                IPAddressOrRanges = "192.168.0.0/16",
-                                MatchVariable = IPMatchVariable.RemoteAddress
+                                MatchIPAddressValues = ["192.168.0.0/16"],
                             }
                         ]
                     }
@@ -146,8 +145,9 @@ public class ConfigurationConfigProviderTests
                             "Conditions": [
                                 {
                                     "MatchType": "IPAddress",
-                                    "IPAddressOrRanges": "2001::abcd",
-                                    "MatchVariable": "SocketAddress"
+                                    "MatchIPAddressValues": [
+                                        "2001::abcd"
+                                    ]
                                 }
                             ]
                         }
@@ -165,8 +165,9 @@ public class ConfigurationConfigProviderTests
                                 "Conditions": [
                                 {
                                     "MatchType": "IPAddress",
-                                    "IPAddressOrRanges": "192.168.0.0/16",
-                                    "MatchVariable": "RemoteAddress"
+                                    "MatchIPAddressValues": [
+                                        "192.168.0.0/16"
+                                    ]
                                 }
                             ]
                         }

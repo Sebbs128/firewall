@@ -121,10 +121,9 @@ public class RuleConfigTests
                     Selector = "a",
                     MatchValue = 1
                 },
-                        new IPAddressMatchCondition
+                new IPAddressMatchCondition
                 {
-                    IPAddressOrRanges = "2001::abcd",
-                    MatchVariable = IPMatchVariable.SocketAddress
+                    MatchIPAddressValues = ["2001::abcd"],
                 }
             ]
         };

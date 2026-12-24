@@ -3,15 +3,14 @@ using System.Net;
 
 using Yarp.Extensions.Firewall.GeoIP;
 using Yarp.Extensions.Firewall.Model;
-using Yarp.Extensions.Firewall.Utilities;
 
 namespace Yarp.Extensions.Firewall.Evaluators;
 
 /// <summary>
-/// Evaluates the Country determined from the remote client address of the HTTP request against a list of countries.
+/// Evaluates the country determined from the remote client address of the HTTP request against a list of countries.
 /// </summary>
 /// <inheritdoc/>
-public class GeoIPRemoteAddressEvaluator(IReadOnlyList<string> countries, bool negate, IGeoIPDatabaseProviderFactory geoIpDbFactory) : ConditionEvaluator(negate)
+public class GeoIpAddressEvaluator(IReadOnlyList<string> countries, bool negate, IGeoIPDatabaseProviderFactory geoIpDbFactory) : ConditionEvaluator(negate)
 {
     private readonly IGeoIPDatabaseProviderFactory _geoIpDbReader = geoIpDbFactory;
 
@@ -28,9 +27,7 @@ public class GeoIPRemoteAddressEvaluator(IReadOnlyList<string> countries, bool n
         var isMatch = false;
         using var dbProvider = _geoIpDbReader.GetCurrent();
 
-        // checking each of Forwarded, X-Forwarded-For, and Connection.RemoteIpAddress
-        // we can't be sure of the order Forwarded and X-Forwarded-For were appended by any proxies
-        // (or if there even were any proxies)
+        var clientAddress = context.HttpContext.Connection.RemoteIpAddress;
 
         foreach (var clientAddress in context.HttpContext.GetRemoteIPAddressesFromForwardedHeader())
         {
@@ -44,34 +41,19 @@ public class GeoIPRemoteAddressEvaluator(IReadOnlyList<string> countries, bool n
             }
         }
 
-        if (!isMatch)
-        {
-            foreach (var clientAddress in context.HttpContext.GetRemoteIPAddressesFromXForwardedForHeader())
+            if (requestCountry?.Name is not null)
             {
-                isMatch = CheckForIPAddressCountryMatch(clientAddress, dbProvider, out var country);
-                if (isMatch)
+                foreach (var country in Countries)
                 {
-                    context.MatchedValues.Add(new EvaluatorMatchValue(
-                        MatchVariableName: "GeoIPRemoteAddress",
-                        OperatorName: "Equals",
-                        MatchVariableValue: country!.Name ?? string.Empty));
-                }
-            }
-        }
-
-        if (!isMatch)
-        {
-            var socketAddress = context.HttpContext.Connection.RemoteIpAddress;
-
-            if (socketAddress is not null)
-            {
-                isMatch = CheckForIPAddressCountryMatch(socketAddress, dbProvider, out var country);
-                if (isMatch)
-                {
-                    context.MatchedValues.Add(new EvaluatorMatchValue(
-                        MatchVariableName: "GeoIPRemoteAddress",
-                        OperatorName: "Equals",
-                        MatchVariableValue: country!.Name ?? string.Empty));
+                    if (country.Equals(requestCountry.Name, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        isMatch = true;
+                        context.MatchedValues.Add(new EvaluatorMatchValue(
+                            MatchVariableName: "GeoIPAddress",
+                            OperatorName: "Equals",
+                            MatchVariableValue: requestCountry.Name));
+                        break;
+                    }
                 }
             }
         }
