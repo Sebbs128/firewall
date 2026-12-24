@@ -6,7 +6,7 @@ steps:
   displayName: 'dotnet test $(_BuildConfig)'
   inputs:
     command: 'test'
-    projects: test/**/*.csproj
+    projects: '**/*.slnx'
     arguments: '--configuration $(_BuildConfig) --coverage --coverage-output-format cobertura --report-trx --report-azdo'
 
 # --report-azdo should handle this automatically?
