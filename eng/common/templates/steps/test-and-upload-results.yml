@@ -7,24 +7,25 @@ steps:
   inputs:
     command: 'test'
     projects: test/**/*.csproj
-    arguments: '--configuration $(_BuildConfig) --collect "XPlat Code coverage"'
+    arguments: '--configuration $(_BuildConfig) --coverage --coverage-output-format cobertura --report-trx --report-azdo'
 
-- task: CopyFiles@2
-  displayName: Copy xunit test results
-  condition: succeededOrFailed()
-  inputs:
-    SourceFolder: $(Agent.TempDirectory)
-    Contents: '*.trx'
-    TargetFolder: '$(Build.ArtifactStagingDirectory)/artifacts/testresults'
+# --report-azdo should handle this automatically?
+# - task: CopyFiles@2
+#   displayName: Copy test results
+#   condition: succeededOrFailed()
+#   inputs:
+#     SourceFolder: $(Agent.TempDirectory)
+#     Contents: '*.trx'
+#     TargetFolder: '$(Build.ArtifactStagingDirectory)/artifacts/testresults'
 
-- task: PublishBuildArtifacts@1
-  displayName: Upload test results
-  condition: succeededOrFailed()
-  inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)/artifacts/testresults'
-    artifactName: $(Agent.Os)_$(Agent.JobName) TestResults
-    ArtifactType: Container
-    parallel: true
+# - task: PublishBuildArtifacts@1
+#   displayName: Upload test results
+#   condition: succeededOrFailed()
+#   inputs:
+#     PathtoPublish: '$(Build.ArtifactStagingDirectory)/artifacts/testresults'
+#     artifactName: $(Agent.Os)_$(Agent.JobName) TestResults
+#     ArtifactType: Container
+#     parallel: true
 
 - task: PublishCodeCoverageResults@2
   displayName: Upload code coverage results
