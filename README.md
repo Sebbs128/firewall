@@ -63,12 +63,16 @@ A number of conditions are supported, with different configuration options depen
 
 ###### IP Address Evaluators
 
-When evaluating an `IPAddress` `MatchType`, either the client's socket address or the perceived remote address can be used for the match. That value will be evaluated against the given IP address, list of IP addresses, or CIDR range.
+When evaluating an `IPAddress` `MatchType`, the IP address of the connection is evaluated against the given IP addresses or CIDR ranges.
 
-- `MatchVariable` - the property to retrieve the request's IP address from
-  - `SocketAddress` - use the IP address from the actual connection; if the request was previously proxied, this might not be the actual client's address but rather the address of the proxy
-  - `RemoteAddress` - the perceived client's address; at present, this will be the first valid IP address from the `Forwarded` and `X-Forwarded-For` headers, plus the socket address
-- `IPAddressOrRanges` - the IP address(es) to evaluate against, and accepts both IPv4 and IPv6 addresses. This may be either a single IP address, a comma-separated list of IP address, or a CIDR range
+- `MatchIPAddressValues` - a list of IP addresses or IP address ranges (in CIDR notation) to evaluate the remote connection address against.
+
+To match on an IP address set from a header (such as `X-Forwarded-For`), add and configure the [ASP.NET Core Forwarded Headers Middleware](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer).
+> [!WARNING]
+> Using the Forwarded Headers Middleware should only be done when a proxy server or load balancer is upstream of your application using this library, due to the ease such header values can be spoofed.
+> If you do use the Forwarded Headers middleware due to upstream proxies/load balancers, it is strongly recommended you configure `ForwardedHeadersOptions.KnownProxies` with their IP addresses
+> (or validate these headers were added only by your upstream service some other way).
+
 
 ###### Size Evaluators
 
@@ -119,11 +123,8 @@ A `MatchType` of `String` will evaluate request properties against a list of val
 
 ###### GeoIP Evaluators
 
-The `GeoIP` value for `MatchType` will look up the client's country based on the IP address from either the socket address or remote address, and evaluate this against a list of supplied country names.
+The `GeoIP` value for `MatchType` will look up the client's country based on the IP address (refer to [IP Address Evaluators](#ip-address-evaluators), and evaluate this against a list of supplied country names.
 
-- `MatchVariable` - the property to retrieve the request's IP address from
-  - `SocketAddress` - use the IP address from the actual connection; if the request was previously proxied, this might not be the actual client's address but rather the address of the proxy
-  - `RemoteAddress` - the perceived client's address; at present, this will be the first valid value from the `X-Forwarded-For` header, falling back to the socket address if none was found
 - `MatchCountryValues` - a list of country names (not case sensitive) to be evaluated against
 
 The `Yarp.Extensions.Firewall.MaxMindGeoIP` library (in this solution) allows the use of a [MaxMind GeoIP2](https://dev.maxmind.com/geoip/updating-databases) Country database for this purpose.
@@ -202,8 +203,9 @@ For example, place `"RouteFirewalls"` inside the section used for YARP (eg. `"Re
                         "Conditions": [
                             {
                                 "MatchType": "IPAddress",
-                                "IPAddressOrRanges": "2001::abcd",
-                                "MatchVariable": "SocketAddress"
+                                "MatchIPAddressValues": [
+                                    "2001::abcd"
+                                ]
                             }
                         ]
                     }
@@ -221,8 +223,9 @@ For example, place `"RouteFirewalls"` inside the section used for YARP (eg. `"Re
                             "Conditions": [
                             {
                                 "MatchType": "IPAddress",
-                                "IPAddressOrRanges": "192.168.0.0/16",
-                                "MatchVariable": "RemoteAddress"
+                                "MatchIPAddressValues": [
+                                    "192.168.0.0/16"
+                                ]
                             }
                         ]
                     }
