@@ -10,20 +10,23 @@ namespace Yarp.Extensions.Firewall.Utilities;
 
 public static class HttpRequestExtensions
 {
-    /// <summary>
-    /// Checks if the current request contains a file upload.
-    /// </summary>
-    public static bool HasFileContent(this HttpRequest request)
+    extension(HttpRequest request)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
-        if (!MediaTypeHeaderValue.TryParse(request.ContentType, out var contentType))
+        /// <summary>
+        /// Checks if the current request contains a file upload.
+        /// </summary>
+        public bool HasFileContent()
         {
-            return false;
-        }
+            ArgumentNullException.ThrowIfNull(request);
 
-        // Matches multipart/form-data
-        return contentType!.MediaType!.Equals("multipart/form-data", StringComparison.OrdinalIgnoreCase)
-            && request.Form.Files.Count > 0;
+            if (!MediaTypeHeaderValue.TryParse(request.ContentType, out var contentType))
+            {
+                return false;
+            }
+
+            // Matches multipart/form-data
+            return contentType!.MediaType!.Equals("multipart/form-data", StringComparison.OrdinalIgnoreCase)
+                && request.Form.Files.Count > 0;
+        }
     }
 }

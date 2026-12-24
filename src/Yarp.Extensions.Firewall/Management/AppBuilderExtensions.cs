@@ -10,13 +10,16 @@ namespace Microsoft.AspNetCore.Builder;
 /// </summary>
 public static class AppBuilderExtensions
 {
-    /// <summary>
-    /// Adds Firewall middleware to the Reverse Proxy
-    /// </summary>
-    public static IReverseProxyApplicationBuilder UseFirewall(this IReverseProxyApplicationBuilder builder)
+    extension(IReverseProxyApplicationBuilder builder)
     {
-        builder.UseMiddleware<CustomRuleMiddleware>();
+        /// <summary>
+        /// Adds Firewall middleware to the Reverse Proxy
+        /// </summary>
+        public IReverseProxyApplicationBuilder UseFirewall()
+        {
+            builder.UseMiddleware<CustomRuleMiddleware>();
 
-        return builder;
+            return builder;
+        }
     }
 }

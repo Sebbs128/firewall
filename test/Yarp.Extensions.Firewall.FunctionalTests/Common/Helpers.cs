@@ -7,6 +7,9 @@ namespace Yarp.Extensions.Firewall.FunctionalTests.Common;
 
 public static class Helpers
 {
-    public static string GetAddress(this IHost server) =>
+    extension(IHost server)
+    {
+        public string GetAddress() =>
         server.Services.GetService<IServer>().Features.Get<IServerAddressesFeature>().Addresses.First();
+    }
 }
