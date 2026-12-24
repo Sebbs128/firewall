@@ -5,7 +5,7 @@
     <NoWarn>$(NoWarn);NU1507</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="MaxMind.GeoIP2" Version="5.2.0" />
+    <PackageVersion Include="MaxMind.GeoIP2" Version="6.2.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.AzureDevOpsReport" Version="2.5.3" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
