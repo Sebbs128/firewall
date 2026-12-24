@@ -109,13 +109,19 @@ public class MatchConditionDiscriminator : JsonConverter<MatchCondition>
         }
         else if (value is IPAddressMatchCondition ipMatchCondition)
         {
-            writer.WriteString(nameof(IPAddressMatchCondition.MatchVariable), ipMatchCondition.MatchVariable.ToString());
-            writer.WriteString(nameof(IPAddressMatchCondition.IPAddressOrRanges), ipMatchCondition.IPAddressOrRanges);
+            if (ipMatchCondition.MatchIPAddressValues.Count > 0)
+            {
+                writer.WritePropertyName(nameof(IPAddressMatchCondition.MatchIPAddressValues));
+                writer.WriteStartArray();
+                foreach (var item in ipMatchCondition.MatchIPAddressValues)
+                {
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
+            }
         }
         else if (value is GeoIPMatchCondition geoIpMatchCondition)
         {
-            writer.WriteString(nameof(GeoIPMatchCondition.MatchVariable), geoIpMatchCondition.MatchVariable.ToString());
-
             if (geoIpMatchCondition.MatchCountryValues.Count > 0)
             {
                 writer.WritePropertyName(nameof(GeoIPMatchCondition.MatchCountryValues));

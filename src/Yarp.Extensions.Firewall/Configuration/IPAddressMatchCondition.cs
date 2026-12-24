@@ -1,3 +1,5 @@
+using Yarp.Extensions.Firewall.Utilities;
+
 namespace Yarp.Extensions.Firewall.Configuration;
 
 /// <summary>
@@ -9,23 +11,16 @@ public sealed record IPAddressMatchCondition : MatchCondition, IEquatable<IPAddr
     public override ConditionMatchType MatchType => ConditionMatchType.IPAddress;
 
     /// <summary>
-    /// The type of IP address to use from the request.
-    /// This field is required.
+    /// The IP addresses this condition matches, either as a individual addresses, or ranges in CIDR notation
     /// </summary>
-    public IPMatchVariable? MatchVariable { get; init; }
-
-    /// <summary>
-    /// The IP addresses this condition matches, either as a single address, a comma-separated list, or CIDR notation
-    /// </summary>
-    public string IPAddressOrRanges { get; init; } = string.Empty;
+    public IReadOnlyList<string> MatchIPAddressValues { get; init; } = [];
 
     /// <inheritdoc/>
     public bool Equals(IPAddressMatchCondition? other)
     {
         return other is not null
             && base.Equals(other)
-            && MatchVariable == other.MatchVariable
-            && string.Equals(IPAddressOrRanges, other.IPAddressOrRanges, StringComparison.OrdinalIgnoreCase);
+            && CollectionEqualityHelper.Equals(MatchIPAddressValues, other.MatchIPAddressValues, StringComparer.OrdinalIgnoreCase);
     }
 
     /// <inheritdoc/>
@@ -33,7 +28,6 @@ public sealed record IPAddressMatchCondition : MatchCondition, IEquatable<IPAddr
     {
         return HashCode.Combine(
             base.GetHashCode(),
-            MatchVariable,
-            IPAddressOrRanges.GetHashCode(StringComparison.OrdinalIgnoreCase));
+            CollectionEqualityHelper.GetHashCode(MatchIPAddressValues, StringComparer.OrdinalIgnoreCase));
     }
 }

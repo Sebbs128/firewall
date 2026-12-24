@@ -13,6 +13,7 @@ using Yarp.Extensions.Firewall.Configuration.ConfigProvider;
 using Yarp.Extensions.Firewall.MaxMindGeoIP.Configuration;
 
 namespace Yarp.Extensions.Firewall.MaxMindGeoIP.Tests.Configuration.ConfigProvider;
+
 public class ConfigurationConfigProviderTests
 {
     #region JSON test configuration
@@ -69,8 +70,7 @@ public class ConfigurationConfigProviderTests
                         [
                             new IPAddressMatchCondition
                             {
-                                IPAddressOrRanges = "2001::abcd",
-                                MatchVariable = IPMatchVariable.SocketAddress
+                                MatchIPAddressValues = ["2001::abcd"],
                             }
                         ]
                     }
@@ -135,8 +135,9 @@ public class ConfigurationConfigProviderTests
                             "Conditions": [
                                 {
                                     "MatchType": "IPAddress",
-                                    "IPAddressOrRanges": "2001::abcd",
-                                    "MatchVariable": "SocketAddress"
+                                    "MatchIPAddressValues": [
+                                        "2001::abcd"
+                                    ],
                                 }
                             ]
                         }

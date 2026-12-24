@@ -184,8 +184,7 @@ internal sealed class ConfigurationConfigProvider : IFirewallConfigProvider, IDi
     {
         return new IPAddressMatchCondition
         {
-            MatchVariable = section.ReadEnum<IPMatchVariable>(nameof(IPAddressMatchCondition.MatchVariable)),
-            IPAddressOrRanges = section[nameof(IPAddressMatchCondition.IPAddressOrRanges)] ?? string.Empty,
+            MatchIPAddressValues = section.GetSection(nameof(IPAddressMatchCondition.MatchIPAddressValues)).ReadStringArray() ?? [],
         };
     }
 
@@ -193,7 +192,6 @@ internal sealed class ConfigurationConfigProvider : IFirewallConfigProvider, IDi
     {
         return new GeoIPMatchCondition
         {
-            MatchVariable = section.ReadEnum<IPMatchVariable>(nameof(GeoIPMatchCondition.MatchVariable)),
             MatchCountryValues = section.GetSection(nameof(GeoIPMatchCondition.MatchCountryValues)).ReadStringArray() ?? [],
         };
     }

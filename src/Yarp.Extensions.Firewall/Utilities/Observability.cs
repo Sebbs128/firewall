@@ -20,8 +20,7 @@ internal static class Observability
         {
             activity.SetTag("firewall.host", context.Request.Host);
             activity.SetTag("firewall.request_uri", context.Request.GetEncodedUrl());
-            activity.SetTag("firewall.socket_ip", context.Connection.RemoteIpAddress);
-            activity.SetTag("firewall.client_ip", context.GetRemoteIPAddress());
+            activity.SetTag("firewall.remote_ip", context.Connection.RemoteIpAddress);
             activity.SetTag("firewall.client_port", context.Connection.RemotePort);
             activity.SetTag("firewall.tracking_ref", context.TraceIdentifier);
 

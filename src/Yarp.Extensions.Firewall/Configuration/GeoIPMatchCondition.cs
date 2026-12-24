@@ -11,12 +11,6 @@ public sealed record GeoIPMatchCondition : MatchCondition, IEquatable<GeoIPMatch
     public override ConditionMatchType MatchType => ConditionMatchType.GeoIP;
 
     /// <summary>
-    /// The type of IP address to use from the request.
-    /// This field is required.
-    /// </summary>
-    public IPMatchVariable? MatchVariable { get; init; }
-
-    /// <summary>
     /// List of country names to match for the condition.
     /// </summary>
     public IReadOnlyList<string> MatchCountryValues { get; init; } = [];
@@ -26,7 +20,6 @@ public sealed record GeoIPMatchCondition : MatchCondition, IEquatable<GeoIPMatch
     {
         return other is not null
             && base.Equals(other)
-            && MatchVariable == other.MatchVariable
             && CollectionEqualityHelper.Equals(MatchCountryValues, other.MatchCountryValues);
     }
 
@@ -35,7 +28,6 @@ public sealed record GeoIPMatchCondition : MatchCondition, IEquatable<GeoIPMatch
     {
         return HashCode.Combine(
             base.GetHashCode(),
-            MatchVariable,
             CollectionEqualityHelper.GetHashCode(MatchCountryValues));
     }
 }

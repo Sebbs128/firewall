@@ -1,10 +1,8 @@
 using System.Net;
-using System.Text;
 
 using MaxMind.GeoIP2;
 
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Primitives;
 
 using NSubstitute;
 
@@ -17,6 +15,7 @@ using Yarp.Extensions.Firewall.MaxMindGeoIP.Tests.Common;
 using Yarp.Extensions.Firewall.Model;
 
 namespace Yarp.Extensions.Firewall.MaxMindGeoIP.Tests.Evaluators;
+
 public class GeoIPEvaluatorTests : ConditionExtensionsTestsBase
 {
     private readonly GeoIPConditionFactory _geoIPConditionFactory;
@@ -34,18 +33,17 @@ public class GeoIPEvaluatorTests : ConditionExtensionsTestsBase
 
     [Theory]
     [MemberData(nameof(IPAddressData))]
-    public async Task GeoIPSocketAddressEvaluator_ReturnsTrue_WhenMatches(IReadOnlyList<string> countries, IPAddress remoteAddress, string expectedMatch)
+    public async Task GeoIPAddressEvaluator_ReturnsTrue_WhenMatches(IReadOnlyList<string> countries, IPAddress remoteAddress, string expectedMatch)
     {
         var evaluatorCondition = new GeoIPMatchCondition
         {
-            MatchVariable = IPMatchVariable.SocketAddress,
             MatchCountryValues = countries,
         };
 
         var builderContext = ValidateAndBuild(_geoIPConditionFactory, evaluatorCondition);
         var evaluator = Assert.Single(builderContext.RuleConditions);
 
-        Assert.IsType<GeoIPSocketAddressEvaluator>(evaluator);
+        Assert.IsType<GeoIpAddressEvaluator>(evaluator);
 
         var httpContext = new DefaultHttpContext();
         httpContext.Request.Method = "GET";
@@ -57,63 +55,7 @@ public class GeoIPEvaluatorTests : ConditionExtensionsTestsBase
         var evalContext = new EvaluationContext(httpContext);
 
         Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
-        Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("GeoIPSocketAddress", "Equals", expectedMatch));
-    }
-
-    [Theory]
-    [MemberData(nameof(IPAddressData))]
-    public async Task GeoIPRemoteAddressEvaluator_ReturnsTrue_WhenMatches(IReadOnlyList<string> countries, IPAddress remoteAddress, string expectedMatch)
-    {
-        var evaluatorCondition = new GeoIPMatchCondition
-        {
-            MatchVariable = IPMatchVariable.RemoteAddress,
-            MatchCountryValues = countries,
-        };
-
-        var builderContext = ValidateAndBuild(_geoIPConditionFactory, evaluatorCondition);
-        var evaluator = Assert.Single(builderContext.RuleConditions);
-
-        Assert.IsType<GeoIPRemoteAddressEvaluator>(evaluator);
-
-        var httpContext = new DefaultHttpContext();
-        httpContext.Request.Method = "GET";
-        httpContext.Request.Scheme = "http";
-        httpContext.Request.Host = new HostString("example.com:3456");
-        httpContext.Request.Path = "/";
-        httpContext.Connection.RemoteIpAddress = remoteAddress;
-
-        var evalContext = new EvaluationContext(httpContext);
-
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
-        Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("GeoIPRemoteAddress", "Equals", expectedMatch));
-    }
-
-    [Theory]
-    [MemberData(nameof(XFFHeaderAddressData))]
-    public async Task GeoIPRemoteAddressEvaluator_ReturnsTrue_WhenMatchesViaXForwardedForHeader(IReadOnlyList<string> countries, StringValues xForwardedForValues, string expectedMatch)
-    {
-        var evaluatorCondition = new GeoIPMatchCondition
-        {
-            MatchVariable = IPMatchVariable.RemoteAddress,
-            MatchCountryValues = countries,
-        };
-
-        var builderContext = ValidateAndBuild(_geoIPConditionFactory, evaluatorCondition);
-        var evaluator = Assert.Single(builderContext.RuleConditions);
-
-        Assert.IsType<GeoIPRemoteAddressEvaluator>(evaluator);
-
-        var httpContext = new DefaultHttpContext();
-        httpContext.Request.Method = "GET";
-        httpContext.Request.Scheme = "http";
-        httpContext.Request.Host = new HostString("example.com:3456");
-        httpContext.Request.Path = "/";
-        httpContext.Request.Headers.Append("X-Forwarded-For", xForwardedForValues);
-
-        var evalContext = new EvaluationContext(httpContext);
-
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
-        Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("GeoIPRemoteAddress", "Equals", expectedMatch));
+        Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("GeoIPAddress", "Equals", expectedMatch));
     }
 
     public static TheoryData<IReadOnlyList<string>, IPAddress, string> IPAddressData => new()
@@ -124,14 +66,4 @@ public class GeoIPEvaluatorTests : ConditionExtensionsTestsBase
             "United Kingdom"
         }
     };
-
-    public static TheoryData<IReadOnlyList<string>, StringValues, string> XFFHeaderAddressData => new()
-    {
-        {
-            [ "United Kingdom" ],
-            new StringValues("81.2.69.160"),
-            "United Kingdom"
-        }
-    };
-
 }

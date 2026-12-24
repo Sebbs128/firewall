@@ -4,10 +4,10 @@ using Yarp.Extensions.Firewall.Model;
 namespace Yarp.Extensions.Firewall.Evaluators;
 
 /// <summary>
-/// Evaluates the Country determined from the socket address of the HTTP request against a list of countries.
+/// Evaluates the country determined from the remote client address of the HTTP request against a list of countries.
 /// </summary>
 /// <inheritdoc/>
-public class GeoIPSocketAddressEvaluator(IReadOnlyList<string> countries, bool negate, IGeoIPDatabaseProviderFactory geoIpDbFactory) : ConditionEvaluator(negate)
+public class GeoIpAddressEvaluator(IReadOnlyList<string> countries, bool negate, IGeoIPDatabaseProviderFactory geoIpDbFactory) : ConditionEvaluator(negate)
 {
     private readonly IGeoIPDatabaseProviderFactory _geoIpDbReader = geoIpDbFactory;
 
@@ -38,7 +38,7 @@ public class GeoIPSocketAddressEvaluator(IReadOnlyList<string> countries, bool n
                     {
                         isMatch = true;
                         context.MatchedValues.Add(new EvaluatorMatchValue(
-                            MatchVariableName: "GeoIPSocketAddress",
+                            MatchVariableName: "GeoIPAddress",
                             OperatorName: "Equals",
                             MatchVariableValue: requestCountry.Name));
                         break;

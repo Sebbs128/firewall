@@ -4,6 +4,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+// If you have a known upstream proxy server or load balancer, configure it here
+//builder.Services.Configure<ForwardedHeadersOptions>(options =>
+//{
+//});
+
 // Add the reverse proxy capability to the server
 builder.Services.AddReverseProxy()
     // Initialise the reverse proxy from the "ReverseProxy" section of configuration
@@ -16,6 +21,9 @@ builder.Services.AddReverseProxy()
     .AddMaxMindGeoIP();
 
 var app = builder.Build();
+
+// Only add the Forwarded Headers middleware if you have a known upstream proxy server or load balancer
+//app.UseForwardedHeaders();
 
 // Register the reverse proxy routes
 app.MapReverseProxy(config =>
