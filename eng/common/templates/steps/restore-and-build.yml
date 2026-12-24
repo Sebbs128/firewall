@@ -5,7 +5,7 @@ steps:
   displayName: 'dotnet restore $(_BuildConfig)'
   inputs:
     command: 'restore'
-    projects: '**/*.sln'
+    projects: '**/*.slnx'
 
 - task: DotNetCoreCLI@2
   displayName: 'dotnet build $(_BuildConfig)'
