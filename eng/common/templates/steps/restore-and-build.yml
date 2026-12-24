@@ -11,5 +11,5 @@ steps:
   displayName: 'dotnet build $(_BuildConfig)'
   inputs:
     command: 'build'
-    projects: '**/*.sln'
+    projects: '**/*.slnx'
     arguments: --configuration $(_BuildConfig)
