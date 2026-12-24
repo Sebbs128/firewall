@@ -48,7 +48,7 @@ public class IPAddressEvaluatorTests : ConditionExtensionsTestsBase
 
         var evalContext = new EvaluationContext(httpContext);
 
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("IpAddress", "Equals", expectedMatch));
     }
 
@@ -75,11 +75,11 @@ public class IPAddressEvaluatorTests : ConditionExtensionsTestsBase
 
         var evalContext = new EvaluationContext(httpContext);
 
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("IpAddress", "InRange", expectedMatch));
     }
 
-    public static TheoryData<IReadOnlyList<IPAddress>, IPAddress, string> IPAddressData => new()
+    public static TheoryData<IPAddress[], IPAddress, string> IPAddressData => new()
     {
         {
             [ new([127, 0, 0, 1]) ],
@@ -93,7 +93,7 @@ public class IPAddressEvaluatorTests : ConditionExtensionsTestsBase
         }
     };
 
-    public static TheoryData<IReadOnlyList<IPNetwork>, IPAddress, string> IPRangeData => new()
+    public static TheoryData<IPNetwork[], IPAddress, string> IPRangeData => new()
     {
         {
             [ new(new IPAddress([10, 0, 0, 0]), 8) ],

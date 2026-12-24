@@ -15,7 +15,7 @@ public static class IPAddressHelpers
     /// </summary>
     /// <param name="context">The context to add any generated errors to.</param>
     /// <param name="rawIpAddressRange"></param>
-    public static void TryParseCidrRange(EvaluatorValidationContext context, string rawIpAddressRange)
+    public static void TryParseCidrRange(EvaluatorValidationContext context, string? rawIpAddressRange)
     {
         if (string.IsNullOrWhiteSpace(rawIpAddressRange))
         {
@@ -54,7 +54,7 @@ public static class IPAddressHelpers
     /// </summary>
     /// <param name="context">The context to add any generated errors to.</param>
     /// <param name="rawIpAddress"></param>
-    public static void TryParseIpAddress(EvaluatorValidationContext context, string rawIpAddress)
+    public static void TryParseIpAddress(EvaluatorValidationContext context, string? rawIpAddress)
     {
         if (string.IsNullOrWhiteSpace(rawIpAddress))
         {

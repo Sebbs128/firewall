@@ -6,6 +6,7 @@ using Yarp.Extensions.Firewall.Evaluators.Builder;
 using Yarp.ReverseProxy.Configuration;
 
 namespace Yarp.Extensions.Firewall.Management;
+
 internal static class IFirewallBuilderExtensions
 {
     public static IFirewallBuilder AddConfigBuilder(this IFirewallBuilder builder)

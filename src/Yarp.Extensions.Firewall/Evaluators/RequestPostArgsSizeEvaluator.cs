@@ -26,7 +26,7 @@ public class RequestPostArgsSizeEvaluator(string selector, NumberOperator @opera
     /// <summary>
     /// Transformations to apply before evaluating.
     /// </summary>
-    public IReadOnlyList<Transform> Transforms { get; } = [.. transforms.Where(t => t is not Transform.Uppercase or Transform.Lowercase)];
+    public IReadOnlyList<Transform> Transforms { get; } = [.. transforms.Where(t => t is not (Transform.Uppercase or Transform.Lowercase))];
 
     /// <inheritdoc/>
     public override async ValueTask<bool> Evaluate(EvaluationContext context, CancellationToken cancellationToken = default)

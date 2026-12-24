@@ -8,8 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-using Xunit.Abstractions;
-
 using Yarp.Extensions.Firewall.Common.Tests.GeoIP;
 using Yarp.Extensions.Firewall.Configuration;
 using Yarp.Extensions.Firewall.GeoIP;
@@ -28,7 +26,7 @@ public class TestEnvironment
 
     public FirewallMode FirewallMode { get; set; } = FirewallMode.Prevention;
 
-    public IReadOnlyList<RuleConfig> FirewallRules { get; set; } = new List<RuleConfig>();
+    public IReadOnlyList<RuleConfig> FirewallRules { get; set; } = [];
 
     public string RedirectUri { get; set; } = "http://localhost/blocked";
 
@@ -100,9 +98,9 @@ public class TestEnvironment
             };
 
             var proxyBuilder = services.AddReverseProxy()
-                .LoadFromMemory(new[] { route }, new[] { cluster })
+                .LoadFromMemory([route], [cluster])
                 .AddFirewall()
-                .LoadFromMemory(new[] { firewall }, new Dictionary<Type, object> { { typeof(GeoIPDatabaseConfig), geoIpDatabaseConfig } })
+                .LoadFromMemory([firewall], new Dictionary<Type, object> { { typeof(GeoIPDatabaseConfig), geoIpDatabaseConfig } })
                 .Services.AddSingleton<IGeoIPDatabaseProviderFactory, DummyGeoIPDatabaseProviderFactory>();
         },
         app =>

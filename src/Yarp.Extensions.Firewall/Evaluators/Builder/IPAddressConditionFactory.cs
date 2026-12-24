@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Net;
 
 using Yarp.Extensions.Firewall.Configuration;
@@ -53,7 +52,7 @@ internal sealed class IPAddressConditionFactory : IConditionFactory
                 }
             }
 
-            context.AddIpAddressEvaluator(ipAddressCondition, ipAddresses.ToFrozenSet(), ipRanges.ToFrozenSet());
+            context.AddIpAddressEvaluator(ipAddressCondition, ipAddresses, ipRanges);
 
             return true;
         }

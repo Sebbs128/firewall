@@ -2,7 +2,6 @@ using System.Net;
 using System.Net.Sockets;
 
 using Yarp.Extensions.Firewall.Model;
-using Yarp.Extensions.Firewall.Utilities;
 
 namespace Yarp.Extensions.Firewall.Evaluators;
 
@@ -46,7 +45,7 @@ public sealed class IPAddressEvaluator(IReadOnlySet<IPAddress> ipAddresses, IRea
             {
                 var addressAsNetwork = ConvertToSingleAddressRange(clientAddress);
 
-                if (IpRanges.Contains(addressAsNetwork, IPNetworkContainsComparer.Default))
+                if (IpRanges.Contains(addressAsNetwork))
                 {
                     isMatch = true;
                     context.MatchedValues.Add(new EvaluatorMatchValue(

@@ -14,6 +14,7 @@ using Yarp.Extensions.Firewall.MaxMindGeoIP.Configuration;
 using Yarp.Extensions.Firewall.MaxMindGeoIP.Tests.Common;
 
 namespace Yarp.Extensions.Firewall.MaxMindGeoIP.Tests;
+
 public class GeoIPDatabaseProviderFactoryTests
 {
     private static IServiceProvider CreateServices(

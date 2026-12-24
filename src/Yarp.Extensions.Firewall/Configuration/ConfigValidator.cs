@@ -1,4 +1,4 @@
-﻿using Yarp.Extensions.Firewall.Evaluators.Builder;
+using Yarp.Extensions.Firewall.Evaluators.Builder;
 
 namespace Yarp.Extensions.Firewall.Configuration;
 
@@ -15,7 +15,7 @@ internal sealed class ConfigValidator : IFirewallConfigValidator
 
     public ValueTask<IList<Exception>> ValidateFirewall(RouteFirewallConfig firewall)
     {
-        ArgumentNullException.ThrowIfNull(nameof(firewall));
+        ArgumentNullException.ThrowIfNull(firewall);
         var errors = new List<Exception>();
 
         if (string.IsNullOrEmpty(firewall.RouteId))

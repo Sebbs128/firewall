@@ -1,6 +1,8 @@
+using System.Collections.Frozen;
 using System.Net;
 
 using Yarp.Extensions.Firewall.Configuration;
+using Yarp.Extensions.Firewall.Utilities;
 
 namespace Yarp.Extensions.Firewall.Evaluators.Builder;
 
@@ -15,12 +17,13 @@ public static class IPAddressConditionBuilderContextExtensions
     /// <param name="context"></param>
     /// <param name="matchCondition"></param>
     /// <param name="ipAddresses"></param>
+    /// <param name="ipRanges"></param>
     /// <returns></returns>
-    public static ConditionBuilderContext AddIpAddressEvaluator(this ConditionBuilderContext context, IPAddressMatchCondition matchCondition, IReadOnlySet<IPAddress> ipAddresses, IReadOnlySet<IPNetwork> ipRanges)
+    public static ConditionBuilderContext AddIpAddressEvaluator(this ConditionBuilderContext context, IPAddressMatchCondition matchCondition, IReadOnlyList<IPAddress> ipAddresses, IReadOnlyList<IPNetwork> ipRanges)
     {
         IPAddressEvaluator evaluator = new(
-            ipAddresses,
-            ipRanges,
+            ipAddresses.ToFrozenSet(),
+            ipRanges.ToFrozenSet(IPNetworkContainsComparer.Default),
             matchCondition.Negate);
         context.RuleConditions.Add(evaluator);
         return context;

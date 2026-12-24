@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Yarp.ReverseProxy.Configuration;
 
 namespace Yarp.Extensions.Firewall.Management;
+
 internal class FirewallConfigManagerProxyChangeListener(IServiceProvider serviceProvider) : IConfigChangeListener
 {
     private readonly IServiceProvider _serviceProvider = serviceProvider;

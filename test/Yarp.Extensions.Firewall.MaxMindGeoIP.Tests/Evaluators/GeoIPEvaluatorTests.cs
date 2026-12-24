@@ -54,11 +54,11 @@ public class GeoIPEvaluatorTests : ConditionExtensionsTestsBase
 
         var evalContext = new EvaluationContext(httpContext);
 
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("GeoIPAddress", "Equals", expectedMatch));
     }
 
-    public static TheoryData<IReadOnlyList<string>, IPAddress, string> IPAddressData => new()
+    public static TheoryData<string[], IPAddress, string> IPAddressData => new()
     {
         {
             [ "United Kingdom" ],

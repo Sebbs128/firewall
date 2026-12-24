@@ -3,6 +3,7 @@ using MaxMind.GeoIP2;
 using Yarp.Extensions.Firewall.MaxMindGeoIP.Tests.Common;
 
 namespace Yarp.Extensions.Firewall.MaxMindGeoIP.Tests;
+
 public class GeoIPDatabaseProviderTests
 {
     [Fact]

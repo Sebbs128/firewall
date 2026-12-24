@@ -1,3 +1,5 @@
+using System.Collections.Frozen;
+
 using Yarp.Extensions.Firewall.Configuration;
 using Yarp.Extensions.Firewall.GeoIP;
 
@@ -19,7 +21,7 @@ public static class GeoIPConditionBuilderContextExtensions
     public static ConditionBuilderContext AddGeoIpAddressEvaluator(this ConditionBuilderContext context, GeoIPMatchCondition matchCondition, IGeoIPDatabaseProviderFactory geoIpDbFactory)
     {
         GeoIpAddressEvaluator evaluator = new(
-            matchCondition.MatchCountryValues,
+            matchCondition.MatchCountryValues.ToFrozenSet(StringComparer.InvariantCultureIgnoreCase),
             matchCondition.Negate,
             geoIpDbFactory);
         context.RuleConditions.Add(evaluator);

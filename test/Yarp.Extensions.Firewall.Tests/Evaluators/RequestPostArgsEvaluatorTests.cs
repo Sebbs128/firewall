@@ -34,7 +34,7 @@ public class RequestPostArgsEvaluatorTestss : ConditionExtensionsTestsBase
 
         var evalContext = new EvaluationContext(httpContext);
 
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("PostArgsString", evaluatorCondition.Operator.ToString(), expectedMatch));
     }
 

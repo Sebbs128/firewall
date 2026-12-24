@@ -5,6 +5,7 @@ using Yarp.Extensions.Firewall.Configuration;
 using Yarp.Extensions.Firewall.GeoIP;
 
 namespace Yarp.Extensions.Firewall.Tests.Configuration;
+
 public class ConfigValidatorTests
 {
     private static IServiceProvider CreateServices(Action<IServiceCollection> configure = null)
