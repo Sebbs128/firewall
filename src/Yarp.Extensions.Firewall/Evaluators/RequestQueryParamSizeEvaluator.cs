@@ -24,7 +24,7 @@ public class RequestQueryParamSizeEvaluator(string selector, NumberOperator @ope
     /// <summary>
     /// Transformations to apply before evaluating.
     /// </summary>
-    public IReadOnlyList<Transform> Transforms { get; } = [.. transforms.Where(t => t is not Transform.Uppercase or Transform.Lowercase)];
+    public IReadOnlyList<Transform> Transforms { get; } = [.. transforms.Where(t => t is not (Transform.Uppercase or Transform.Lowercase))];
 
     /// <inheritdoc/>
     public override ValueTask<bool> Evaluate(EvaluationContext context, CancellationToken cancellationToken = default)

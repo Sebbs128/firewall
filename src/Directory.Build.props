@@ -12,7 +12,6 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
-
   <PropertyGroup Condition="'$(DotNetFinalVersionKind)' != 'release' and '$(BuildId)' != ''">
     <PreReleaseVersionLabel>$(PreReleaseVersionLabel).$(BuildId)</PreReleaseVersionLabel>
   </PropertyGroup>

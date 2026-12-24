@@ -20,6 +20,7 @@ using InMemoryConfigProvider = Yarp.Extensions.Firewall.Configuration.InMemoryCo
 using YarpInMemoryConfigProvider = Yarp.ReverseProxy.Configuration.InMemoryConfigProvider;
 
 namespace Yarp.Extensions.Firewall.Tests.Management;
+
 public class FirewallConfigManagerTests
 {
     private static IServiceProvider CreateServices(
@@ -342,9 +343,9 @@ public class FirewallConfigManagerTests
         Assert.Equal(0, configChangeListenerCounter.NumberOfFailedConfigurationApplications);
 
         Assert.False(fakeConfigChangeListener.DidAtLeastOneErrorOccurWhileLoading);
-        Assert.Equal(new[] { "A1", "B1" }, fakeConfigChangeListener.EventuallyLoaded);
+        Assert.Equal(["A1", "B1"], fakeConfigChangeListener.EventuallyLoaded);
         Assert.True(fakeConfigChangeListener.HasApplyingSucceeded);
-        Assert.Equal(new[] { "A1", "B1" }, fakeConfigChangeListener.SuccessfullyApplied);
+        Assert.Equal(["A1", "B1"], fakeConfigChangeListener.SuccessfullyApplied);
         Assert.Empty(fakeConfigChangeListener.FailedApplied);
 
         var firewall1 = new RouteFirewallConfig
@@ -414,9 +415,9 @@ public class FirewallConfigManagerTests
         Assert.Equal(0, configChangeListenerCounter.NumberOfFailedConfigurationApplications);
 
         Assert.False(fakeConfigChangeListener.DidAtLeastOneErrorOccurWhileLoading);
-        Assert.Equal(new[] { "A2", "B1" }, fakeConfigChangeListener.EventuallyLoaded);
+        Assert.Equal(["A2", "B1"], fakeConfigChangeListener.EventuallyLoaded);
         Assert.True(fakeConfigChangeListener.HasApplyingSucceeded);
-        Assert.Equal(new[] { "A2", "B1" }, fakeConfigChangeListener.SuccessfullyApplied);
+        Assert.Equal(["A2", "B1"], fakeConfigChangeListener.SuccessfullyApplied);
         Assert.Empty(fakeConfigChangeListener.FailedApplied);
 
         fakeConfigChangeListener.Reset();
@@ -433,9 +434,9 @@ public class FirewallConfigManagerTests
         Assert.Equal(0, configChangeListenerCounter.NumberOfFailedConfigurationApplications);
 
         Assert.True(fakeConfigChangeListener.DidAtLeastOneErrorOccurWhileLoading);
-        Assert.Equal(new[] { "A2", "B1" }, fakeConfigChangeListener.EventuallyLoaded);
+        Assert.Equal(["A2", "B1"], fakeConfigChangeListener.EventuallyLoaded);
         Assert.True(fakeConfigChangeListener.HasApplyingSucceeded);
-        Assert.Equal(new[] { "A2", "B1" }, fakeConfigChangeListener.SuccessfullyApplied);
+        Assert.Equal(["A2", "B1"], fakeConfigChangeListener.SuccessfullyApplied);
         Assert.Empty(fakeConfigChangeListener.FailedApplied);
     }
 
@@ -493,9 +494,9 @@ public class FirewallConfigManagerTests
         Assert.Equal(0, configChangeListenerCounter.NumberOfFailedConfigurationApplications);
 
         Assert.False(fakeConfigChangeListener.DidAtLeastOneErrorOccurWhileLoading);
-        Assert.Equal(new[] { "A1", "B1" }, fakeConfigChangeListener.EventuallyLoaded);
+        Assert.Equal(["A1", "B1"], fakeConfigChangeListener.EventuallyLoaded);
         Assert.True(fakeConfigChangeListener.HasApplyingSucceeded);
-        Assert.Equal(new[] { "A1", "B1" }, fakeConfigChangeListener.SuccessfullyApplied);
+        Assert.Equal(["A1", "B1"], fakeConfigChangeListener.SuccessfullyApplied);
         Assert.Empty(fakeConfigChangeListener.FailedApplied);
 
         var firewall1 = new RouteFirewallConfig
@@ -542,9 +543,9 @@ public class FirewallConfigManagerTests
         Assert.Equal(0, configChangeListenerCounter.NumberOfFailedConfigurationApplications);
 
         Assert.False(fakeConfigChangeListener.DidAtLeastOneErrorOccurWhileLoading);
-        Assert.Equal(new[] { "A2", "B1" }, fakeConfigChangeListener.EventuallyLoaded);
+        Assert.Equal(["A2", "B1"], fakeConfigChangeListener.EventuallyLoaded);
         Assert.True(fakeConfigChangeListener.HasApplyingSucceeded);
-        Assert.Equal(new[] { "A2", "B1" }, fakeConfigChangeListener.SuccessfullyApplied);
+        Assert.Equal(["A2", "B1"], fakeConfigChangeListener.SuccessfullyApplied);
         Assert.Empty(fakeConfigChangeListener.FailedApplied);
 
         fakeConfigChangeListener.Reset();
@@ -559,10 +560,10 @@ public class FirewallConfigManagerTests
         Assert.Equal(2, configChangeListenerCounter.NumberOfFailedConfigurationApplications);
 
         Assert.False(fakeConfigChangeListener.DidAtLeastOneErrorOccurWhileLoading);
-        Assert.Equal(new[] { "A2", "B2" }, fakeConfigChangeListener.EventuallyLoaded);
+        Assert.Equal(["A2", "B2"], fakeConfigChangeListener.EventuallyLoaded);
         Assert.False(fakeConfigChangeListener.HasApplyingSucceeded);
         Assert.Empty(fakeConfigChangeListener.SuccessfullyApplied);
-        Assert.Equal(new[] { "A2", "B2" }, fakeConfigChangeListener.FailedApplied);
+        Assert.Equal(["A2", "B2"], fakeConfigChangeListener.FailedApplied);
     }
 
     private static void ProxyConfigManagerInitialLoadAsync(IServiceProvider services)

@@ -7,14 +7,14 @@ namespace Yarp.Extensions.Firewall.Evaluators;
 /// Evaluates the country determined from the remote client address of the HTTP request against a list of countries.
 /// </summary>
 /// <inheritdoc/>
-public class GeoIpAddressEvaluator(IReadOnlyList<string> countries, bool negate, IGeoIPDatabaseProviderFactory geoIpDbFactory) : ConditionEvaluator(negate)
+public class GeoIpAddressEvaluator(IReadOnlySet<string> countries, bool negate, IGeoIPDatabaseProviderFactory geoIpDbFactory) : ConditionEvaluator(negate)
 {
     private readonly IGeoIPDatabaseProviderFactory _geoIpDbReader = geoIpDbFactory;
 
     /// <summary>
     /// Countries to match against.
     /// </summary>
-    public IReadOnlyList<string> Countries { get; } = countries;
+    public IReadOnlySet<string> Countries { get; } = countries;
 
     /// <inheritdoc/>
     public override ValueTask<bool> Evaluate(EvaluationContext context, CancellationToken cancellationToken = default)

@@ -4,10 +4,12 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 namespace Yarp.Extensions.Firewall.FunctionalTests.Common;
+
 public static class Helpers
 {
-    public static string GetAddress(this IHost server)
+    extension(IHost server)
     {
-        return server.Services.GetService<IServer>().Features.Get<IServerAddressesFeature>().Addresses.First();
+        public string GetAddress() =>
+        server.Services.GetService<IServer>().Features.Get<IServerAddressesFeature>().Addresses.First();
     }
 }

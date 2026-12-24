@@ -6,23 +6,27 @@ using Yarp.Extensions.Firewall.Evaluators.Builder;
 using Yarp.ReverseProxy.Configuration;
 
 namespace Yarp.Extensions.Firewall.Management;
+
 internal static class IFirewallBuilderExtensions
 {
-    public static IFirewallBuilder AddConfigBuilder(this IFirewallBuilder builder)
+    extension(IFirewallBuilder builder)
     {
-        // Evaluator Builder
-        builder.Services.AddSingleton<IEvaluatorBuilder, EvaluatorBuilder>();
+        public IFirewallBuilder AddConfigBuilder()
+        {
+            // Evaluator Builder
+            builder.Services.AddSingleton<IEvaluatorBuilder, EvaluatorBuilder>();
 
-        builder.Services.TryAddSingleton<IFirewallConfigValidator, ConfigValidator>();
-        builder.Services.TryAddSingleton<IConfigChangeListener, FirewallConfigManagerProxyChangeListener>();
+            builder.Services.TryAddSingleton<IFirewallConfigValidator, ConfigValidator>();
+            builder.Services.TryAddSingleton<IConfigChangeListener, FirewallConfigManagerProxyChangeListener>();
 
-        return builder;
-    }
+            return builder;
+        }
 
-    public static IFirewallBuilder AddConfigManager(this IFirewallBuilder builder)
-    {
-        builder.Services.TryAddSingleton<FirewallConfigManager>();
-        builder.Services.TryAddSingleton<IFirewallStateLookup>(sp => sp.GetRequiredService<FirewallConfigManager>());
-        return builder;
+        public IFirewallBuilder AddConfigManager()
+        {
+            builder.Services.TryAddSingleton<FirewallConfigManager>();
+            builder.Services.TryAddSingleton<IFirewallStateLookup>(sp => sp.GetRequiredService<FirewallConfigManager>());
+            return builder;
+        }
     }
 }

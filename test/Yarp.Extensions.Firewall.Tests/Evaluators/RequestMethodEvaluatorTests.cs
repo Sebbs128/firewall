@@ -39,7 +39,7 @@ public class RequestMethodEvaluatorTests : ConditionExtensionsTestsBase
 
         var evalContext = new EvaluationContext(httpContext);
 
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("RequestMethodString", stringOperator.ToString(), requestMethod));
     }
 
@@ -72,7 +72,7 @@ public class RequestMethodEvaluatorTests : ConditionExtensionsTestsBase
         var evalContext = new EvaluationContext(httpContext);
 
         // because evaluator has Negate set, we're expecting a "match" but no actual match value
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Empty(evalContext.MatchedValues);
     }
 }

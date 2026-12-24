@@ -5,10 +5,10 @@ namespace Yarp.Extensions.Firewall.FunctionalTests;
 public abstract class FunctionalTestBase
 {
     public virtual async Task<HttpResponseMessage> SendHttpRequest(
-    Uri requestUri,
-    HttpMethod httpMethod = default,
-    HttpContent content = default,
-    IDictionary<string, HeaderStringValues> headers = default)
+        Uri requestUri,
+        HttpMethod httpMethod = default,
+        HttpContent content = default,
+        IDictionary<string, HeaderStringValues> headers = default)
     {
         httpMethod ??= HttpMethod.Get;
 
@@ -17,7 +17,7 @@ public abstract class FunctionalTestBase
         {
             Content = content
         };
-        if (headers is not null && headers.Count > 0)
+        if (headers is { Count: 0 })
         {
             foreach (var header in headers)
             {

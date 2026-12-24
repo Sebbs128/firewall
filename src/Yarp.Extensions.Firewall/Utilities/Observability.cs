@@ -9,36 +9,42 @@ internal static class Observability
 {
     public static readonly ActivitySource FirewallActivitySource = new("Yarp.Extensions.Firewall");
 
-    public static Activity? GetFirewallActivity(this HttpContext context)
+    extension(HttpContext context)
     {
-        return context.Features[typeof(FirewallActivity)] as Activity;
-    }
-
-    public static void SetFirewallActivity(this HttpContext context, Activity? activity)
-    {
-        if (activity is not null)
+        public Activity? GetFirewallActivity()
         {
-            activity.SetTag("firewall.host", context.Request.Host);
-            activity.SetTag("firewall.request_uri", context.Request.GetEncodedUrl());
-            activity.SetTag("firewall.remote_ip", context.Connection.RemoteIpAddress);
-            activity.SetTag("firewall.client_port", context.Connection.RemotePort);
-            activity.SetTag("firewall.tracking_ref", context.TraceIdentifier);
+            return context.Features[typeof(FirewallActivity)] as Activity;
+        }
 
-            context.Features[typeof(FirewallActivity)] = activity;
+        public void SetFirewallActivity(Activity? activity)
+        {
+            if (activity is not null)
+            {
+                activity.SetTag("firewall.host", context.Request.Host);
+                activity.SetTag("firewall.request_uri", context.Request.GetEncodedUrl());
+                activity.SetTag("firewall.remote_ip", context.Connection.RemoteIpAddress);
+                activity.SetTag("firewall.client_port", context.Connection.RemotePort);
+                activity.SetTag("firewall.tracking_ref", context.TraceIdentifier);
+
+                context.Features[typeof(FirewallActivity)] = activity;
+            }
         }
     }
 
-    public static void AddError(this Activity activity, string message, string description)
+    extension(Activity activity)
     {
-        if (activity is not null)
+        public void AddError(string message, string description)
         {
-            var tagsCollection = new ActivityTagsCollection
+            if (activity is not null)
+            {
+                var tagsCollection = new ActivityTagsCollection
             {
                 { "error", message },
                 { "description", description }
             };
 
-            activity.AddEvent(new ActivityEvent("Error", default, tagsCollection));
+                activity.AddEvent(new ActivityEvent("Error", default, tagsCollection));
+            }
         }
     }
 

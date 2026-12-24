@@ -17,25 +17,25 @@ public class FirewallProxyTests : FunctionalTestBase
         })
         {
             BlockedStatusCode = HttpStatusCode.Forbidden,
-            FirewallRules = new List<RuleConfig>()
-            {
+            FirewallRules =
+            [
                 new RuleConfig()
                 {
                     RuleName = "queryParam-a-contains-1",
                     Priority = 1,
                     Action = MatchAction.Block,
-                    Conditions = new List<MatchCondition>()
-                    {
+                    Conditions =
+                    [
                         new StringMatchCondition
                         {
                             Operator = StringOperator.Contains,
                             MatchVariable = MatchVariable.QueryParam,
                             Selector = "a",
-                            MatchValues = new[] { "1" }
+                            MatchValues = ["1"]
                         }
-                    }
+                    ]
                 }
-            }
+            ]
         };
 
         await test.Invoke(async baseUri =>
@@ -46,6 +46,6 @@ public class FirewallProxyTests : FunctionalTestBase
             };
             using var response = await SendHttpRequest(uri.Uri);
             Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
-        });
+        }, TestContext.Current.CancellationToken);
     }
 }

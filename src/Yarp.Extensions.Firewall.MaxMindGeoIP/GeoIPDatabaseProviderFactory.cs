@@ -9,10 +9,11 @@ using Yarp.Extensions.Firewall.MaxMindGeoIP.Configuration;
 using Yarp.Extensions.Firewall.MaxMindGeoIP.Utilities;
 
 namespace Yarp.Extensions.Firewall.MaxMindGeoIP;
+
 internal sealed class GeoIPDatabaseProviderFactory : IGeoIPDatabaseProviderFactory, IDisposable
 {
     private readonly IFirewallConfigProvider[] _providers;
-    private readonly object _lock = new();
+    private readonly Lock _lock = new();
     private readonly ILogger<GeoIPDatabaseProviderFactory> _logger;
     private ConfigState[]? _configs;
     private GeoIPDatabaseProvider? _databaseReader;

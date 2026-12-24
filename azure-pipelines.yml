@@ -8,6 +8,11 @@ trigger:
     include:
     - main
     - release/*
+  paths:
+    include:
+    - eng
+    - src
+    - test
 
 pr:
   autoCancel: false

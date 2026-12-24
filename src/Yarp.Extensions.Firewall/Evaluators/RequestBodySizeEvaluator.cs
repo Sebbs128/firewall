@@ -35,7 +35,7 @@ public class RequestBodySizeEvaluator : RequestBodyConditionEvaluator<NumberOper
 
     // Lower and Upper transforms don't affect the string's length, so we can ignore them
     private static List<Transform> RemoveCaseTransforms(IReadOnlyList<Transform> transforms) =>
-        [.. transforms.Where(t => t is not Transform.Uppercase or Transform.Lowercase)];
+        [.. transforms.Where(t => t is not (Transform.Uppercase or Transform.Lowercase))];
 
     private readonly bool _orEqual;
     private readonly bool _resultWhenLimitExceeded;

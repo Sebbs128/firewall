@@ -38,11 +38,11 @@ public class RequestHeaderEvaluatorTestss : ConditionExtensionsTestsBase
 
         var evalContext = new EvaluationContext(httpContext);
 
-        Assert.True(await evaluator.Evaluate(evalContext, CancellationToken.None));
+        Assert.True(await evaluator.Evaluate(evalContext, TestContext.Current.CancellationToken));
         Assert.Single(evalContext.MatchedValues, new EvaluatorMatchValue("RequestHeaderString", evaluatorCondition.Operator.ToString(), expectedMatch));
     }
 
-    public static TheoryData<StringMatchCondition, IHeaderDictionary, string> StringSingleMatchData => new ()
+    public static TheoryData<StringMatchCondition, IHeaderDictionary, string> StringSingleMatchData => new()
     {
         {
             new StringMatchCondition

@@ -1,3 +1,5 @@
+using System.Net;
+
 using Yarp.Extensions.Firewall.Utilities;
 
 namespace Yarp.Extensions.Firewall.Tests.Utilities;

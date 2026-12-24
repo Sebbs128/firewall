@@ -39,7 +39,7 @@ internal static class StringUtilities
         static bool ContainsUrlEncodedValue(string s)
         {
             int idx = s.IndexOf('%');
-            return idx + 2 < s.Length && IsHexDigit(s[idx+1]) && IsHexDigit(s[idx+2]);
+            return idx + 2 < s.Length && IsHexDigit(s[idx + 1]) && IsHexDigit(s[idx + 2]);
         }
     }
 

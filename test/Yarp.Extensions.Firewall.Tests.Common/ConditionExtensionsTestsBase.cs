@@ -2,6 +2,7 @@ using Yarp.Extensions.Firewall.Configuration;
 using Yarp.Extensions.Firewall.Evaluators.Builder;
 
 namespace Yarp.Extensions.Firewall.Common.Tests;
+
 public abstract class ConditionExtensionsTestsBase
 {
     protected static ConditionBuilderContext CreateBuilderContext() => new();
