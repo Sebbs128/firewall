@@ -31,5 +31,5 @@ steps:
   displayName: Upload code coverage results
   condition: succeededOrFailed()
   inputs:
-    summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    summaryFileLocation: '$(Agent.TempDirectory)/**/*.cobertura.xml'
     parallel: true
